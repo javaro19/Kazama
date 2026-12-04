@@ -4,14 +4,14 @@
 
 ### Lightweight, header-only utility library for C++
 
-![C++23+](https://img.shields.io/badge/C%2B%2B-23%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
-![Header-Only](https://img.shields.io/badge/Header--Only-Yes-blueviolet?style=for-the-badge)
-![Dependencies](https://img.shields.io/badge/Dependencies-None-ff69b4?style=for-the-badge)
+![C++23+](https://img.shields.io/badge/C%2B%2B-23%2B-00599C?style=for-the-badge&labelColor=24292f&logo=c%2B%2B&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&labelColor=24292f&logo=opensourceinitiative&logoColor=white)
+![Header-Only](https://img.shields.io/badge/Header--Only-Yes-blueviolet?style=for-the-badge&labelColor=24292f)
+![Dependencies](https://img.shields.io/badge/Dependencies-None-ff69b4?style=for-the-badge&labelColor=24292f)
 
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Author](https://img.shields.io/badge/Author-Mela-ff6b6b?style=for-the-badge&logo=github&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-0078D6?style=for-the-badge&labelColor=24292f&logo=windows&logoColor=white)
+![Author](https://img.shields.io/badge/Author-Mela-ff6b6b?style=for-the-badge&labelColor=24292f&logo=github&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge&labelColor=24292f)
 
 ***
 
