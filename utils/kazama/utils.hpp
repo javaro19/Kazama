@@ -19,9 +19,10 @@
 #include <string_view>
 #include <ranges>
 #include <print>
+#include <cstdint>
 
 #ifdef _WIN32
-#   include <windows.h>
+#include <windows.h>
 #endif
 
 namespace kazama {
@@ -63,11 +64,11 @@ namespace kazama {
         std::fflush(stdout);
     }
 
-    inline void wait_s(int s) {
+    inline void wait_s(std::uint32_t s) {
         std::this_thread::sleep_for(std::chrono::seconds(s));
     }
 
-    inline void wait_ms(int ms) {
+    inline void wait_ms(std::uint32_t ms) {
         std::this_thread::sleep_for(std::chrono::milliseconds(ms));
     }
 
@@ -81,13 +82,13 @@ namespace kazama {
         }
     }
 
-    [[nodiscard]] inline int irandom(int x, int y) {
+    [[nodiscard]] inline std::int32_t irandom(std::int32_t x, std::int32_t y) {
         assert(x <= y);
         if (x > y) {
             throw std::invalid_argument("x is greater than y!");
         }
 
-        std::uniform_int_distribution<int> dist(x, y);
+        std::uniform_int_distribution<std::int32_t> dist(x, y);
         return dist(detail::gen);
     }
 
@@ -101,16 +102,17 @@ namespace kazama {
         return dist(detail::gen);
     }
 
-    inline void trim(std::string& s) {
+    [[nodiscard]] inline std::string trim(std::string s) {
         auto not_space{ [](unsigned char c) { return !std::isspace(c); } };
         s.erase(s.begin(), std::ranges::find_if(s, not_space));
         auto last_non_space{ std::ranges::find_if(s | std::views::reverse, not_space) };
         s.erase(last_non_space.base(), s.end());
+
+        return s;
     }
 
     inline void console_setup(std::string_view title) {
-        std::string t{ title };
-        trim(t);
+        std::string t{ trim(static_cast<std::string>(title)) };
         if (t.empty()) {
             throw std::invalid_argument("Title cannot be empty!");
         }
@@ -154,12 +156,11 @@ namespace kazama {
         std::string answer{};
         std::print("{}", question);
         std::getline(std::cin, answer);
-        trim(answer);
-        return answer;
+        return trim(answer);
     }
 
-    [[nodiscard]] inline size_t count_chars(std::string_view s) {
-        size_t chars{ 0 };
+    [[nodiscard]] inline std::size_t count_chars(std::string_view s) {
+        std::size_t chars{ 0 };
 
         for (const unsigned char c : s) {
             if ((c & 0xC0) != 0x80) ++chars;
