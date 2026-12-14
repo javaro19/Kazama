@@ -70,7 +70,7 @@ Useful functions for console handling, input, randomness, and strings.
 | Function | Description |
 |--------|------|
 | `kazama::input_clear()` | Clears the input buffer after read. |
-| `kazama::trim(s)` | Removes leading and trailing whitespace from a string (in-place). |
+| `kazama::trim(s)` | Returns a copy of the string with leading and trailing whitespace removed. |
 | `kazama::prompt(question)` | Prints a question, reads a line from `stdin` and returns it trimmed. |
 | `kazama::get()` | Reads and discards one line from `stdin`. |
 
